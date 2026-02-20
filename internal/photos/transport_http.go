@@ -11,10 +11,25 @@ type Handler struct {
 	service *Service
 }
 
+type errorResponse struct {
+	Error string `json:"error"`
+}
+
 func NewHandler(service *Service) *Handler {
 	return &Handler{service: service}
 }
 
+// ServeHTTP gets photos by earth date.
+// @Summary Get rover photos
+// @Tags photos
+// @Produce json
+// @Param earth_date query string false "Earth date (YYYY-MM-DD)"
+// @Success 200 {object} Response
+// @Failure 400 {object} errorResponse
+// @Failure 405 {object} errorResponse
+// @Failure 500 {object} errorResponse
+// @Failure 502 {object} errorResponse
+// @Router /photos [get]
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		writeJSONError(w, http.StatusMethodNotAllowed, "method not allowed")

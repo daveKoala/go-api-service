@@ -9,6 +9,11 @@ import (
 	"go-api-service/internal/routes"
 )
 
+// @title go-api-service
+// @version 0.1.0
+// @description Learning API service in Go.
+// @BasePath /
+
 // This executable starts the HTTP server.
 
 const defaultAddr = ":8080"

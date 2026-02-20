@@ -17,6 +17,18 @@ Override with:
 ADDR=:9000 go run ./cmd/api
 ```
 
+### Live Reload (air)
+
+```bash
+make dev
+```
+
+If `air` is not installed:
+
+```bash
+make install-air
+```
+
 ## Endpoint
 
 ```bash
@@ -37,6 +49,30 @@ curl "http://localhost:8080/photos?earth_date=2016-01-01"
 
 ```bash
 go test ./...
+```
+
+## API Docs
+
+Docs are served from the running app at:
+
+```bash
+http://localhost:8080/docs/
+```
+
+This is an interactive Swagger UI page that reads:
+- `/docs/swagger.json`
+- `/docs/swagger.yaml`
+
+Regenerate OpenAPI files after changing handler annotations:
+
+```bash
+make docs
+```
+
+Build with embedded docs:
+
+```bash
+make build
 ```
 
 ## User API

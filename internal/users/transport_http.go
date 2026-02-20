@@ -17,10 +17,25 @@ type createUserRequest struct {
 	Age   int    `json:"age"`
 }
 
+type errorResponse struct {
+	Error string `json:"error"`
+}
+
 func NewHandler(service *Service) *Handler {
 	return &Handler{service: service}
 }
 
+// Create creates a user.
+// @Summary Create user
+// @Tags users
+// @Accept json
+// @Produce json
+// @Param payload body createUserRequest true "User payload"
+// @Success 201 {object} User
+// @Failure 400 {object} errorResponse
+// @Failure 405 {object} errorResponse
+// @Failure 500 {object} errorResponse
+// @Router /user [post]
 func (h *Handler) Create(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		writeJSONError(w, http.StatusMethodNotAllowed, "method not allowed")
@@ -47,6 +62,17 @@ func (h *Handler) Create(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, user)
 }
 
+// GetByID fetches one user by ID.
+// @Summary Get user by ID
+// @Tags users
+// @Produce json
+// @Param id path int true "User ID"
+// @Success 200 {object} User
+// @Failure 400 {object} errorResponse
+// @Failure 404 {object} errorResponse
+// @Failure 405 {object} errorResponse
+// @Failure 500 {object} errorResponse
+// @Router /user/{id} [get]
 func (h *Handler) GetByID(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		writeJSONError(w, http.StatusMethodNotAllowed, "method not allowed")
@@ -72,6 +98,17 @@ func (h *Handler) GetByID(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, user)
 }
 
+// DeleteByID removes one user by ID.
+// @Summary Delete user by ID
+// @Tags users
+// @Produce json
+// @Param id path int true "User ID"
+// @Success 204
+// @Failure 400 {object} errorResponse
+// @Failure 404 {object} errorResponse
+// @Failure 405 {object} errorResponse
+// @Failure 500 {object} errorResponse
+// @Router /user/{id} [delete]
 func (h *Handler) DeleteByID(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodDelete {
 		writeJSONError(w, http.StatusMethodNotAllowed, "method not allowed")

@@ -1,0 +1,190 @@
+basePath: /
+definitions:
+  photos.PhotoOut:
+    properties:
+      earth_date:
+        type: string
+      id:
+        type: integer
+      img_src:
+        type: string
+      rover:
+        type: string
+      sol:
+        type: integer
+    type: object
+  photos.Response:
+    properties:
+      photos:
+        items:
+          $ref: '#/definitions/photos.PhotoOut'
+        type: array
+    type: object
+  photos.errorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  users.User:
+    properties:
+      age:
+        type: integer
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  users.createUserRequest:
+    properties:
+      age:
+        type: integer
+      email:
+        type: string
+      name:
+        type: string
+    type: object
+  users.errorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: Learning API service in Go.
+  title: go-api-service
+  version: 0.1.0
+paths:
+  /photos:
+    get:
+      parameters:
+      - description: Earth date (YYYY-MM-DD)
+        in: query
+        name: earth_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/photos.Response'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/photos.errorResponse'
+        "405":
+          description: Method Not Allowed
+          schema:
+            $ref: '#/definitions/photos.errorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/photos.errorResponse'
+        "502":
+          description: Bad Gateway
+          schema:
+            $ref: '#/definitions/photos.errorResponse'
+      summary: Get rover photos
+      tags:
+      - photos
+  /user:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: User payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/users.createUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/users.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+        "405":
+          description: Method Not Allowed
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+      summary: Create user
+      tags:
+      - users
+  /user/{id}:
+    delete:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+        "405":
+          description: Method Not Allowed
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+      summary: Delete user by ID
+      tags:
+      - users
+    get:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/users.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+        "405":
+          description: Method Not Allowed
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/users.errorResponse'
+      summary: Get user by ID
+      tags:
+      - users
+swagger: "2.0"
