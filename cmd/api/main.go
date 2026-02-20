@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	"go-api-service/internal/photos"
+	"go-api-service/internal/routes"
 )
 
 // This executable starts the HTTP server.
@@ -30,10 +30,11 @@ func main() {
 	// Create a request multiplexer (router) and register handlers.
 	mux := http.NewServeMux()
 
-	// Wire dependencies in main (the composition root).
-	// main owns setup; photos focuses only on handler behavior.
-	// Passing client/config in keeps the package testable and avoids import cycles.
-	mux.Handle("/photos", photos.NewProxy(client, upstreamURL))
+	// Register application routes in one place.
+	routes.Register(mux, routes.Config{
+		HTTPClient:        client,
+		PhotosUpstreamURL: upstreamURL,
+	})
 
 	// Configure the HTTP server and attach the mux.
 	server := &http.Server{

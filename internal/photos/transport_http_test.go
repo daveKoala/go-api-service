@@ -45,7 +45,8 @@ func TestProxy_DefaultEarthDateAndTransformsResponse(t *testing.T) {
 	}))
 	defer upstream.Close()
 
-	proxy := NewProxy(upstream.Client(), upstream.URL)
+	service := NewService(upstream.Client(), upstream.URL)
+	proxy := NewHandler(service)
 	req := httptest.NewRequest(http.MethodGet, "/photos", nil)
 	rr := httptest.NewRecorder()
 
@@ -87,7 +88,8 @@ func TestProxy_UsesQueryEarthDateWhenProvided(t *testing.T) {
 	}))
 	defer upstream.Close()
 
-	proxy := NewProxy(upstream.Client(), upstream.URL)
+	service := NewService(upstream.Client(), upstream.URL)
+	proxy := NewHandler(service)
 	req := httptest.NewRequest(http.MethodGet, "/photos?earth_date="+expectedDate, nil)
 	rr := httptest.NewRecorder()
 
@@ -106,7 +108,8 @@ func TestProxy_UpstreamFailureReturnsBadGateway(t *testing.T) {
 		}),
 	}
 
-	proxy := NewProxy(client, "http://example.com")
+	service := NewService(client, "http://example.com")
+	proxy := NewHandler(service)
 	req := httptest.NewRequest(http.MethodGet, "/photos", nil)
 	rr := httptest.NewRecorder()
 

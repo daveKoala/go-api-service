@@ -38,3 +38,25 @@ curl "http://localhost:8080/photos?earth_date=2016-01-01"
 ```bash
 go test ./...
 ```
+
+## User API
+
+Create:
+
+```bash
+curl -X POST "http://localhost:8080/user" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Dave","email":"dave@example.com","age":41}'
+```
+
+Get by ID:
+
+```bash
+curl "http://localhost:8080/user/1"
+```
+
+Delete by ID:
+
+```bash
+curl -i -X DELETE "http://localhost:8080/user/1"
+```
